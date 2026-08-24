@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+
+# The bookmark archive itself stays local. It is a personal browsing history:
+# the merged set contains Google Photos share links (capability URLs), Docs and
+# Gmail links, insurance and state-agency accounts, and stale session tokens.
+# This repo is public — only the aggregate report is published.
+data/raw/
+data/bookmarks.json
+data/linkcheck.jsonl
+data/wayback.jsonl
