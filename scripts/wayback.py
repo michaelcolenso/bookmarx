@@ -27,12 +27,18 @@ ROOT = Path(__file__).resolve().parent.parent
 LINKCHECK = ROOT / "data" / "linkcheck.jsonl"
 RESULTS = ROOT / "data" / "wayback.jsonl"
 
-API = "https://archive.org/wayback/available?url={}"
+# The /wayback/available endpoint is aggressively rate-limited per egress IP and
+# starts refusing everything once a run of any size hits it. The CDX index
+# answers the same question, tolerates far more volume, and lets the query ask
+# directly for the most recent snapshot that returned a 200.
+API = ("https://web.archive.org/cdx/search/cdx?url={}&output=json"
+       "&limit=-1&filter=statuscode:200&fl=timestamp,original")
+SNAPSHOT_URL = "https://web.archive.org/web/{timestamp}/{url}"
 UA = "Mozilla/5.0 (compatible; bookmarx-wayback/1.0)"
-TIMEOUT = aiohttp.ClientTimeout(total=30, connect=10)
-MAX_RETRIES = 5
+TIMEOUT = aiohttp.ClientTimeout(total=40, connect=10)
+MAX_RETRIES = 4
 BACKOFF_BASE = 2.0
-PACE_SECONDS = 1.0
+PACE_SECONDS = 0.3
 
 # Verdicts worth looking up. "blocked" is excluded by default: those pages are
 # most likely still live and merely refusing an automated request.
@@ -52,7 +58,9 @@ async def lookup(session: aiohttp.ClientSession, rec: dict) -> dict:
             async with session.get(API.format(quote(rec["url"], safe="")),
                                    headers={"User-Agent": UA}) as resp:
                 if resp.status == 200:
-                    payload = await resp.json(content_type=None)
+                    body = (await resp.text()).strip()
+                    # CDX answers a URL it has never captured with an empty body.
+                    payload = json.loads(body) if body else []
                     break
                 if resp.status in (429, 500, 502, 503, 504):
                     retry_after = resp.headers.get("Retry-After")
@@ -73,12 +81,15 @@ async def lookup(session: aiohttp.ClientSession, rec: dict) -> dict:
         out.update(archived=False, error="rate limited after retries")
         return out
 
-    snapshot = (payload.get("archived_snapshots") or {}).get("closest") or {}
-    if snapshot.get("available") and snapshot.get("url"):
+    # CDX returns a header row followed by one row per snapshot; an empty list
+    # (or a lone header) means nothing was ever captured.
+    rows = payload[1:] if isinstance(payload, list) and payload else []
+    if rows and len(rows[-1]) >= 2:
+        timestamp, original = rows[-1][0], rows[-1][1]
         out.update(
             archived=True,
-            wayback_url=snapshot["url"],
-            snapshot_timestamp=snapshot.get("timestamp"),
+            wayback_url=SNAPSHOT_URL.format(timestamp=timestamp, url=original),
+            snapshot_timestamp=timestamp,
         )
     else:
         out.update(archived=False)

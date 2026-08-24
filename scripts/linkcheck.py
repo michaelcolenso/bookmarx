@@ -134,13 +134,31 @@ async def check_one(session: aiohttp.ClientSession, rec: dict) -> dict:
         out.update(verdict="tls_error", status=None, detail=str(exc)[:200])
     except aiohttp.ClientConnectorDNSError as exc:
         out.update(verdict="dns_error", status=None, detail=str(exc)[:200])
+    except aiohttp.ClientHttpProxyError as exc:
+        # The sandbox proxy itself failed. This says nothing about the origin,
+        # so it must never be scored as a dead link.
+        out.update(verdict="proxy_error", status=None,
+                   detail=f"sandbox proxy returned {exc.status}")
+    except aiohttp.ClientResponseError as exc:
+        # aiohttp's own parser rejected the reply — an oversized header, a
+        # missing status line, a gzip body where the status line belongs. The
+        # server answered, so the page is not gone; it just speaks HTTP badly.
+        out.update(verdict="protocol_error", status=None,
+                   detail=f"malformed HTTP response: {str(exc)[:160]}")
     except aiohttp.ClientError as exc:
         kind = type(exc).__name__
         detail = str(exc)[:200]
         low = detail.lower()
-        verdict = "dns_error" if ("name or service not known" in low
-                                  or "nodename nor servname" in low
-                                  or "temporary failure in name resolution" in low) else "conn_error"
+        if ("name or service not known" in low
+                or "nodename nor servname" in low
+                or "temporary failure in name resolution" in low):
+            verdict = "dns_error"
+        elif "connect to host localhost" in low or "connect to host 127.0.0.1" in low:
+            # A bookmark to someone's own dev server. Dead to everyone, but for
+            # a reason that has nothing to do with the public web rotting.
+            verdict = "localhost"
+        else:
+            verdict = "conn_error"
         out.update(verdict=verdict, status=None, detail=f"{kind}: {detail}")
     except Exception as exc:  # noqa: BLE001 - a checker must never abort the run
         out.update(verdict="conn_error", status=None,

@@ -22,10 +22,13 @@ REPORT_MD = ROOT / "reports" / "link-rot.md"
 REPORT_JSON = ROOT / "reports" / "link-rot.json"
 
 # How each verdict rolls up in the headline numbers.
-ROT = {"dead", "probably_dead", "dns_error", "conn_error", "tls_error"}
-DEGRADED = {"redirected", "server_error", "timeout"}
+ROT = {"dead", "probably_dead", "dns_error", "conn_error", "tls_error", "localhost"}
+DEGRADED = {"redirected", "server_error", "timeout", "protocol_error"}
 OK = {"alive"}
-UNKNOWN = {"blocked", "proxy_gated", "unsupported_scheme"}
+# Nothing here is evidence either way: the sandbox refused, the proxy broke, or
+# the host turned away an automated client. Counting these as rot would inflate
+# the headline number with facts about the environment, not the archive.
+UNKNOWN = {"blocked", "proxy_gated", "proxy_error", "unsupported_scheme"}
 
 VERDICT_HELP = {
     "alive": "responded 2xx and looks like the real page",
@@ -37,8 +40,11 @@ VERDICT_HELP = {
     "tls_error": "certificate is expired or invalid",
     "server_error": "5xx — broken or overloaded",
     "timeout": "no response within 25 seconds",
+    "protocol_error": "answered, but with malformed HTTP — alive, speaking badly",
+    "localhost": "points at a local dev server; dead to anyone else",
     "blocked": "401/403/429 — likely alive but refusing an automated request",
     "proxy_gated": "not checkable from this sandbox; verdict unknown",
+    "proxy_error": "the sandbox proxy failed; says nothing about the origin",
     "unsupported_scheme": "not an http(s) URL",
 }
 

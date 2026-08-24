@@ -1,0 +1,245 @@
+{
+  "checked": 3415,
+  "buckets": {
+    "rotted": 638,
+    "unknown": 882,
+    "alive": 1428,
+    "degraded": 467
+  },
+  "verdicts": {
+    "dns_error": 177,
+    "blocked": 452,
+    "dead": 348,
+    "alive": 1428,
+    "server_error": 42,
+    "redirected": 306,
+    "timeout": 90,
+    "proxy_gated": 369,
+    "tls_error": 35,
+    "unsupported_scheme": 9,
+    "probably_dead": 65,
+    "localhost": 6,
+    "proxy_error": 52,
+    "protocol_error": 29,
+    "conn_error": 7
+  },
+  "known_total": 2533,
+  "rot_rate_of_known": 25.2,
+  "by_year": {
+    "2011": {
+      "rotted": 75,
+      "unknown": 41,
+      "alive": 103,
+      "degraded": 46
+    },
+    "2012": {
+      "rotted": 139,
+      "unknown": 92,
+      "alive": 140,
+      "degraded": 54
+    },
+    "2013": {
+      "rotted": 69,
+      "unknown": 66,
+      "alive": 117,
+      "degraded": 65
+    },
+    "2014": {
+      "rotted": 59,
+      "unknown": 54,
+      "alive": 102,
+      "degraded": 37
+    },
+    "2015": {
+      "unknown": 195,
+      "alive": 150,
+      "rotted": 122,
+      "degraded": 76
+    },
+    "2016": {
+      "unknown": 141,
+      "rotted": 64,
+      "alive": 146,
+      "degraded": 66
+    },
+    "2017": {
+      "unknown": 33,
+      "rotted": 26,
+      "alive": 39,
+      "degraded": 13
+    },
+    "2018": {
+      "unknown": 34,
+      "rotted": 12,
+      "alive": 57,
+      "degraded": 17
+    },
+    "2019": {
+      "unknown": 58,
+      "alive": 149,
+      "degraded": 28,
+      "rotted": 32
+    },
+    "2020": {
+      "alive": 152,
+      "unknown": 93,
+      "rotted": 15,
+      "degraded": 30
+    },
+    "2021": {
+      "rotted": 8,
+      "alive": 53,
+      "unknown": 10,
+      "degraded": 6
+    },
+    "2022": {
+      "alive": 75,
+      "degraded": 8,
+      "rotted": 4,
+      "unknown": 15
+    },
+    "2023": {
+      "unknown": 40,
+      "alive": 114,
+      "degraded": 12,
+      "rotted": 12
+    },
+    "2024": {
+      "alive": 31,
+      "degraded": 9,
+      "unknown": 10,
+      "rotted": 1
+    }
+  },
+  "worst_hosts": [
+    {
+      "host": "plus.google.com",
+      "rotted": 32,
+      "total": 32
+    },
+    {
+      "host": "vine.co",
+      "rotted": 17,
+      "total": 17
+    },
+    {
+      "host": "go.microsoft.com",
+      "rotted": 16,
+      "total": 17
+    },
+    {
+      "host": "image-store.slidesharecdn.com",
+      "rotted": 10,
+      "total": 10
+    },
+    {
+      "host": "lni.wa.gov",
+      "rotted": 5,
+      "total": 5
+    },
+    {
+      "host": "geekli.st",
+      "rotted": 5,
+      "total": 5
+    },
+    {
+      "host": "data.seattle.gov",
+      "rotted": 4,
+      "total": 4
+    },
+    {
+      "host": "teamcoco.com",
+      "rotted": 4,
+      "total": 4
+    },
+    {
+      "host": "angel.co",
+      "rotted": 4,
+      "total": 5
+    },
+    {
+      "host": "twitter.github.com",
+      "rotted": 3,
+      "total": 3
+    },
+    {
+      "host": "railsapps.github.com",
+      "rotted": 3,
+      "total": 3
+    },
+    {
+      "host": "comcast.com",
+      "rotted": 3,
+      "total": 3
+    },
+    {
+      "host": "google.com",
+      "rotted": 3,
+      "total": 27
+    },
+    {
+      "host": "michaelcolenso.com",
+      "rotted": 3,
+      "total": 3
+    },
+    {
+      "host": "devops.sys-con.com",
+      "rotted": 3,
+      "total": 3
+    },
+    {
+      "host": "sb-seattlesp",
+      "rotted": 3,
+      "total": 3
+    },
+    {
+      "host": "okfnlabs.org",
+      "rotted": 3,
+      "total": 3
+    },
+    {
+      "host": "macworld.com",
+      "rotted": 2,
+      "total": 3
+    },
+    {
+      "host": "vim.runpaint.org",
+      "rotted": 2,
+      "total": 2
+    },
+    {
+      "host": "mislav.uniqpath.com",
+      "rotted": 2,
+      "total": 2
+    },
+    {
+      "host": "nihilogic.dk",
+      "rotted": 2,
+      "total": 2
+    },
+    {
+      "host": "hip.hca.wa.gov",
+      "rotted": 2,
+      "total": 2
+    },
+    {
+      "host": "job.com",
+      "rotted": 2,
+      "total": 2
+    },
+    {
+      "host": "howtogeek.com",
+      "rotted": 2,
+      "total": 3
+    },
+    {
+      "host": "finder.healthcare.gov",
+      "rotted": 2,
+      "total": 2
+    }
+  ],
+  "wayback": {
+    "looked_up": 50,
+    "recoverable": 19
+  }
+}
