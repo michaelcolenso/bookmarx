@@ -63,10 +63,25 @@ final host compared against the original.
 | `blocked` | 401/403/429 — likely alive but refusing an automated request |
 | `proxy_gated` | not checkable from this sandbox; counted as unknown, never as dead |
 
-The last two are deliberately **not** counted as rot. A 403 from a bot wall and a
-404 from a deleted page look similar to a crawler and mean opposite things, so
-the report separates what it established from what it could not reach.
+Alongside them, `proxy_error` (the sandbox's own proxy failed) and
+`protocol_error` (the server answered, but with malformed HTTP) exist for the
+same reason: none of these are evidence that a page is gone. A 403 from a bot
+wall and a 404 from a deleted page look similar to a crawler and mean opposite
+things, so the report separates what it established from what it could not
+reach, and computes the rot rate only over the former.
 
 `probably_dead` exists because some hosts return 200 for every possible path —
 a bookmark to a specific Vine video and a bookmark to nonsense on the same
 domain both "succeed." Those are flagged rather than trusted.
+
+## Known gaps
+
+The link check is complete; the Wayback pass is not.
+
+`archive.org` rate-limits per egress IP, and the shared address this was run
+from is exhausted against both the availability API and the CDX index — only 26
+of 852 rotted links got a real answer before the rest started erroring. Of
+those 26, 21 had a snapshot. That is too small a sample to quote as a recovery
+rate, and `reports/link-rot.md` omits the section rather than publishing it.
+Re-running `wayback.py` from a residential connection should complete it; the
+script resumes from what is already recorded and retries only the failures.
